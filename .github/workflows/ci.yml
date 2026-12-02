@@ -45,6 +45,11 @@ jobs:
           console.log(`Restored ${files.length} source files from GitHub REST API`);
           NODE
       - run: npm install
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-package-lock
+          path: package-lock.json
+          retention-days: 1
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test -- --run
