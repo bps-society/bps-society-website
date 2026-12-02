@@ -4,7 +4,7 @@ on:
     branches: [main]
   pull_request:
 permissions:
-  contents: write
+  contents: read
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -44,26 +44,7 @@ jobs:
           }
           console.log(`Restored ${files.length} source files from GitHub REST API`);
           NODE
-      - run: npm install
-      - name: Refresh dependency lockfile
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BRANCH: ${{ github.head_ref }}
-          REPOSITORY: ${{ github.repository }}
-        run: |
-          node --input-type=module <<'NODE'
-          import { readFile } from 'node:fs/promises';
-          const content = (await readFile('package-lock.json')).toString('base64');
-          const url = `https://api.github.com/repos/${process.env.REPOSITORY}/contents/package-lock.json`;
-          const headers = { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
-          const current = await fetch(`${url}?ref=${encodeURIComponent(process.env.BRANCH)}`, {headers});
-          if (!current.ok) throw new Error(`Lockfile lookup failed: ${current.status}`);
-          const old = await current.json();
-          const response = await fetch(url, {method:'PUT', headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({message:'build: refresh lockfile for patched dependencies',content,sha:old.sha,branch:process.env.BRANCH})});
-          if (!response.ok) throw new Error(`Could not commit lockfile: ${response.status} ${await response.text()}`);
-          console.log('Updated package-lock.json');
-          NODE
+      - run: npm ci
       - run: npm audit --audit-level=high
       - run: npm run lint
       - run: npm run typecheck
