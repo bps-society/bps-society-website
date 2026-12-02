@@ -9,14 +9,41 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          # Avoid the synthetic PR merge ref, which is not fetchable in this repository.
-          ref: ${{ github.head_ref || github.ref_name }}
-          fetch-depth: 1
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # Temporary workaround: Git's smart-HTTP endpoint is not serving the
+      # repository refs, although GitHub's REST Git objects API serves them.
+      # Remove this and restore actions/checkout once Git cloning is repaired.
+      - name: Fetch repository files via GitHub REST API
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { mkdir, writeFile } from 'node:fs/promises';
+          import { dirname } from 'node:path';
+          const base = `https://api.github.com/repos/${process.env.REPOSITORY}`;
+          const headers = { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+          async function api(path) {
+            const response = await fetch(base + path, { headers });
+            if (!response.ok) throw new Error(`GitHub API ${response.status} for ${path}`);
+            return response.json();
+          }
+          const commit = await api(`/git/commits/${process.env.SOURCE_SHA}`);
+          const tree = await api(`/git/trees/${commit.tree.sha}?recursive=1`);
+          if (tree.truncated) throw new Error('Repository tree was truncated');
+          const files = tree.tree.filter(item => item.type === 'blob');
+          for (const item of files) {
+            if (item.path.includes('..') || item.path.startsWith('/')) throw new Error('Unsafe repository path');
+            const blob = await api(`/git/blobs/${item.sha}`);
+            if (blob.encoding !== 'base64') throw new Error('Unexpected blob encoding');
+            await mkdir(dirname(item.path), { recursive: true });
+            await writeFile(item.path, Buffer.from(blob.content.replace(/\s/g, ''), 'base64'));
+          }
+          console.log(`Restored ${files.length} source files from GitHub REST API`);
+          NODE
       - run: npm install
       - run: npm run lint
       - run: npm run typecheck
