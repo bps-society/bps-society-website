@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           # Avoid the synthetic PR merge ref, which is not fetchable in this repository.
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.head_ref || github.ref_name }}
           fetch-depth: 1
       - uses: actions/setup-node@v4
         with:
