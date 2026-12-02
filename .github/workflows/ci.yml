@@ -3,15 +3,20 @@ on:
   push:
     branches: [main]
   pull_request:
+permissions:
+  contents: read
 jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Avoid the synthetic PR merge ref, which is not fetchable in this repository.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      # Temporary until a lockfile is generated and committed.
       - run: npm install
       - run: npm run lint
       - run: npm run typecheck
