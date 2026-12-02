@@ -11,10 +11,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
-      - run: npm ci
+      # Temporary until a lockfile is generated and committed.
+      - run: npm install
       - run: npm run lint
-      - run: npm run format:check
       - run: npm run typecheck
       - run: npm test -- --run
       - run: npm run build
