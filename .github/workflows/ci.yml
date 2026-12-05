@@ -7,24 +7,83 @@ permissions:
   contents: read
 jobs:
   quality:
+    name: Code quality
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - &pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - &node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm audit --audit-level=high
-      - run: pnpm lint
+      - &install
+        id: install
+        run: pnpm install --frozen-lockfile
+      - id: lint
+        run: pnpm lint
+      - name: Annotate lint failures
+        if: failure() && steps.lint.outcome == 'failure' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+        uses: reviewdog/action-eslint@2fee6dd72a5419ff4113f694e2068d2a03bb35dd # v1.33.2
+        with:
+          reporter: github-pr-check
       - run: pnpm typecheck
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
       - run: pnpm format:check
-      # Feature tests arrive in later PRs.
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+
+  test-build:
+    name: Tests and build
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *install
       - run: pnpm test --run
         if: hashFiles('tests/*.test.*', 'tests/**/*.test.*') != ''
-      # The application route arrives in the next PR.
       - run: pnpm build
-        if: hashFiles('app/page.*') != ''
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && hashFiles('app/page.*') != '' }}
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *install
+      - run: pnpm audit --audit-level=high
+
+  suggestions:
+    name: Suggested fixes
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      checks: write
+      issues: write
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *install
+      - name: Apply available ESLint fixes
+        run: |
+          status=0
+          pnpm exec eslint . --fix || status=$?
+          # ESLint returns 1 when findings remain after applying fixes.
+          test "$status" -le 1
+      - run: pnpm format
+      - name: Suggest edits on the PR
+        uses: reviewdog/action-suggester@4747dbc9f9e37adba0943e681cc20db466642158 # v1.21.0
+        with:
+          tool_name: ESLint and Prettier
