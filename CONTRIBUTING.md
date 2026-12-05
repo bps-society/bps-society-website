@@ -22,8 +22,8 @@ Use the Node.js runtime configured in CI. Install dependencies with `pnpm instal
 - Include screenshots of visual changes and confirm mobile and keyboard behaviour.
 - Add or update React Testing Library tests for user-facing interactions.
 - For donation-link changes, verify the approved destination, accessible link behaviour and absence of misleading success claims. If server-side payment processing is introduced later, add tests for verification and repeated, delayed or reordered events.
-- Confirm CI success and inspect the Vercel preview before merge.
+- Confirm CI passes before merging. Reviewers may use a Vercel preview when one is available.
 
 ## Environments
 
-Pull requests should deploy as Vercel previews; `main` deploys to production only after approval. The initial site needs no payment API credentials. Do not enable production donations before the Society approves copy, totals, legal notices, the hosted SumUp Payment Link and the manual reconciliation process.
+Contributors can submit pull requests without a Vercel account. Production deployment from `main` requires approval. The initial site needs no payment API credentials. Do not enable production donations before the Society approves copy, totals, legal notices, the hosted SumUp Payment Link and the manual reconciliation process.
