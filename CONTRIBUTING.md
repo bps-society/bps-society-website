@@ -2,7 +2,7 @@
 
 ## Working agreement
 
-We use lightweight spec-driven development. Before implementing user-facing behaviour, update `docs/MVP-SPEC.md` with the relevant acceptance criteria. Submit changes through a feature branch and pull request; do not push unreviewed features to `main`. Keep PRs focused and explain user impact, tests, and risks. The initial UI is for approval only.
+We use lightweight spec-driven development. Before implementing user-facing behaviour, record the acceptance criteria in the relevant spec. Use `docs/MVP-SPEC.md` for the MVP. For later work, update an existing feature spec or add one under `docs/`. Open a pull request from a feature branch. Branch protection requires changes to `main` to go through a pull request. Keep PRs focused and explain user impact, tests, and risks. The initial UI is for approval only.
 
 ## Stack and source of truth
 
