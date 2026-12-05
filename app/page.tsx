@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <>
       <header className="header">
-        <Link className="brand" href="/" aria-label="BPS Parents’ Society home">
+        <Link className="brand" href="/">
           <Image
             src="/society-logo.svg"
             width={64}
