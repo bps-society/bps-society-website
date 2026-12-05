@@ -46,7 +46,7 @@ This is the first fundraising milestone of the wider Society website, not the co
 - [ ] The Society treasurer's reconciliation process accounts for offline receipts, fees where relevant, and refunds/chargebacks; approved totals are normally published following committee meetings every one to two months, not derived from link clicks.
 - [ ] No private payment credentials or donor records are deployed with the site.
 - [ ] Tests cover configured and missing suggested/open-amount links, safe destinations, accessible donation actions and approved/unavailable campaign progress.
-- [ ] CI passes before merge; Vercel previews run for pull requests, and production deployment from main follows approval.
+- [ ] CI passes before merge. Contributors can submit PRs without a Vercel account. A Vercel preview is optional for review and is not a merge requirement. Production deployment from `main` follows approval.
 
 ## Open decisions
 
