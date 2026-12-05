@@ -177,39 +177,6 @@ main {
   line-height: 1.6;
   color: #596970;
 }
-.amount-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin: 22px 0;
-}
-.amount-grid button {
-  padding: 15px 5px;
-  border: 1px solid #dcd6d2;
-  border-radius: 10px;
-  background: white;
-  cursor: pointer;
-}
-.amount-grid button[aria-pressed='true'] {
-  border: 2px solid var(--crimson);
-  background: #fff0f4;
-}
-.donation-panel label {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 7px;
-}
-.donation-panel input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #b9b9b9;
-  border-radius: 8px;
-}
-.donate-button {
-  width: 100%;
-  opacity: 0.65;
-  cursor: not-allowed;
-}
 .disclaimer {
   font-size: 12px;
   color: #67757b;
@@ -263,5 +230,76 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Hosted-payment flow: each suggestion has a separately configured fixed-amount SumUp link. */
+.donation-unavailable {
+  padding: 16px;
+  border: 1px solid #e8e3df;
+  border-radius: 12px;
+  background: var(--cream);
+  font-weight: 600;
+}
+.figures-unavailable {
+  line-height: 1.7;
+  color: #57646b;
+}
+.donation-panel .donate-button {
+  display: block;
+  width: 100%;
+  margin: 20px 0;
+  text-align: center;
+  opacity: 1;
+  cursor: pointer;
+}
+.donation-panel .donate-button:hover {
+  background: var(--navy);
+}
+.footer-link {
+  display: block;
+  margin-top: 8px;
+}
+.footer-link a,
+.legal-page a {
+  color: var(--crimson);
+}
+.legal-page {
+  max-width: 740px;
+  line-height: 1.8;
+}
+.legal-page h1 {
+  font-size: clamp(32px, 5vw, 50px);
+}
+
+.donation-prompt {
+  margin: 20px 0 12px;
+  font-weight: 600;
+}
+.donation-amounts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.donation-amount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 9px 4px;
+  border: 2px solid #e8e3df;
+  border-radius: 12px;
+  color: var(--crimson);
+  background: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.donation-amount:hover {
+  border-color: var(--crimson);
+  background: #fff0f4;
+}
+@media (max-width: 380px) {
+  .donation-amounts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
