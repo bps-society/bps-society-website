@@ -15,18 +15,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
-      - name: Update all direct dependencies to latest stable releases
-        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-        run: |
-          node --input-type=module <<'NODE'
-          import { readFile } from 'node:fs/promises';
-          import { execFileSync } from 'node:child_process';
-          const p = JSON.parse(await readFile('package.json', 'utf8'));
-          for (const group of ['dependencies','devDependencies']) {
-            const names = Object.keys(p[group] || {});
-            execFileSync('npm', ['install', group === 'devDependencies' ? '--save-dev' : '--save', ...names.map(n => n + '@latest')], {stdio:'inherit'});
-          }
-          NODE
+      - name: Select latest TypeScript supported by Next.js ESLint
+        run: npm install --save-dev 'typescript@^6'
       - name: Commit upgraded dependency manifests
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         env:
