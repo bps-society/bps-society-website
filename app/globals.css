@@ -1,0 +1,231 @@
+:root {
+  --navy: #002337;
+  --crimson: #a61642;
+  --rose: #e6a8bb;
+  --cream: #faf8f5;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: Arial, Helvetica, sans-serif;
+}
+button,
+input {
+  font: inherit;
+}
+.header {
+  background: white;
+  padding: 20px max(24px, calc((100vw - 1100px) / 2));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.header span {
+  display: block;
+  font-size: 12px;
+  font-weight: normal;
+}
+.header a {
+  color: var(--crimson);
+}
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 28px 24px 70px;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+  color: white;
+  border-radius: 24px;
+  padding: 65px 50px;
+  min-height: 360px;
+}
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(40px, 6vw, 74px);
+  max-width: 650px;
+  margin: 18px 0;
+}
+.hero p {
+  max-width: 500px;
+  line-height: 1.7;
+  color: #dce5e9;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--crimson);
+}
+.hero .eyebrow {
+  color: var(--rose);
+}
+.cta,
+.donate-button {
+  display: inline-block;
+  border: 0;
+  background: var(--crimson);
+  color: white;
+  border-radius: 50px;
+  padding: 15px 24px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 15px;
+}
+.sun {
+  position: absolute;
+  right: 8%;
+  top: 25%;
+  font-size: 150px;
+  color: var(--rose);
+  opacity: 0.45;
+}
+.progress {
+  background: white;
+  border-radius: 20px;
+  padding: 32px;
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.progress h2,
+.story h2,
+.donation-panel h2 {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  margin: 12px 0;
+}
+.progress strong {
+  font-family: Georgia, serif;
+  font-size: 44px;
+}
+.progress span,
+.progress small {
+  color: #68757b;
+}
+.track {
+  background: #eee8e5;
+  height: 14px;
+  border-radius: 30px;
+  overflow: hidden;
+  margin: 18px 0 10px;
+}
+.track div {
+  height: 100%;
+  background: var(--crimson);
+  border-radius: 30px;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 28px;
+}
+.story {
+  padding: 28px 8px;
+}
+.story p {
+  line-height: 1.8;
+  color: #57646b;
+}
+.story em {
+  color: var(--crimson);
+}
+.donation-panel {
+  background: white;
+  border: 1px solid #e8e3df;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 8px 30px #00233710;
+}
+.donation-panel p {
+  line-height: 1.6;
+  color: #596970;
+}
+.amount-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 22px 0;
+}
+.amount-grid button {
+  padding: 15px 5px;
+  border: 1px solid #dcd6d2;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+}
+.amount-grid button[aria-pressed='true'] {
+  border: 2px solid var(--crimson);
+  background: #fff0f4;
+}
+.donation-panel label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+.donation-panel input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #b9b9b9;
+  border-radius: 8px;
+}
+.donate-button {
+  width: 100%;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.disclaimer {
+  font-size: 12px;
+  color: #67757b;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #66747a;
+  font-size: 13px;
+}
+@media (max-width: 700px) {
+  .header {
+    padding: 16px;
+  }
+  .header a {
+    font-size: 13px;
+  }
+  main {
+    padding: 14px 14px 80px;
+  }
+  .hero {
+    padding: 36px 25px;
+    min-height: 340px;
+  }
+  .sun {
+    right: -15px;
+    top: 185px;
+    font-size: 100px;
+    opacity: 0.2;
+  }
+  .progress,
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .progress,
+  .donation-panel {
+    padding: 24px;
+  }
+  .progress strong {
+    font-size: 38px;
+  }
+}
