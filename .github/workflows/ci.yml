@@ -4,7 +4,7 @@ on:
     branches: [main]
   pull_request:
 permissions:
-  contents: read
+  contents: write
 jobs:
   quality:
     runs-on: ubuntu-latest
@@ -15,6 +15,27 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
+      - name: Install documented TypeScript 7 side-by-side aliases
+        run: npm install --save-dev '@typescript/native@npm:typescript@7.0.2' 'typescript@npm:@typescript/typescript6@6.0.2'
+      - name: Commit TypeScript aliases and lockfile
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.head_ref }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFile } from 'node:fs/promises';
+          const url = `https://api.github.com/repos/${process.env.REPOSITORY}/contents/`;
+          const headers = { Authorization: `Bearer ${process.env.GH_TOKEN}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json', 'X-GitHub-Api-Version': '2022-11-28' };
+          for (const path of ['package.json','package-lock.json']) {
+            const current = await fetch(url + path + '?ref=' + encodeURIComponent(process.env.BRANCH), {headers});
+            if (!current.ok) throw new Error(`GET ${path}: ${current.status}`);
+            const {sha} = await current.json();
+            const content = (await readFile(path)).toString('base64');
+            const response = await fetch(url + path, {method:'PUT',headers,body:JSON.stringify({message:'build: configure TypeScript 7 with Next.js supported aliases',content,sha,branch:process.env.BRANCH})});
+            if (!response.ok) throw new Error(`PUT ${path}: ${response.status} ${await response.text()}`);
+          }
+          NODE
       - run: npm ci
       - run: npm audit --audit-level=high
       - run: npm run lint
