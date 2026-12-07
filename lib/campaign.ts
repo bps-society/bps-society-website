@@ -11,7 +11,10 @@ export const campaign: {
   title: 'Playground appeal',
   goalPence: 1_000_000,
   // Populate only after the Society approves its reconciled figures.
-  figures: null,
+  figures: {
+    raisedPence: 258_711,
+    updatedOn: '2026-12-07',
+  },
 };
 
 export function percentRaised(raised: number, goal: number): number {
