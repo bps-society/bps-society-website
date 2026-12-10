@@ -38,8 +38,8 @@ export default function Home() {
           <h1>Same values, new chapter: building a playground for everyone.</h1>
           <p>
             As we welcome both girls and boys through our big red door, The BPS
-            Society is fundraising to create a vibrant playground where
-            pupils can play, belong, and flourish together.
+            Society is fundraising to create a vibrant playground where pupils
+            can play, belong, and flourish together.
           </p>
           <a className="cta" href="#donate">
             Support the playground appeal ↗
