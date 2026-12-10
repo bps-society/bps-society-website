@@ -27,21 +27,22 @@ export default function Home() {
             priority
           />
           <strong>
-            Bowdon Prep <span>Parents’ Society</span>
+            The BPS Society <span>Bowdon Preparatory School</span>
           </strong>
         </Link>
         <a href="#donate">Support our appeal</a>
       </header>
       <main>
         <section className="hero">
-          <div className="eyebrow">The playground appeal</div>
-          <h1>Big adventures begin here.</h1>
+          <div className="eyebrow">The BPS Society Playground Appeal</div>
+          <h1>Same values, new chapter: building a playground for everyone.</h1>
           <p>
-            Help create a playground where every child can play, explore and
-            belong.
+            As we welcome both girls and boys through our big red door, The BPS
+            Society is fundraising to create a vibrant playground where pupils
+            can play, belong, and flourish together.
           </p>
           <a className="cta" href="#donate">
-            Help make it happen ↗
+            Support the playground appeal ↗
           </a>
           <div className="sun" aria-hidden="true">
             ✳
@@ -50,9 +51,15 @@ export default function Home() {
 
         <section className="progress" aria-labelledby="progress-title">
           <div>
-            <div className="eyebrow">Together, we’re getting there</div>
-            <h2 id="progress-title">Look what we can do.</h2>
-            <p>Every gift brings the playground a little closer.</p>
+            <div className="eyebrow">One big school family</div>
+            <h2 id="progress-title">
+              Believing, persevering and succeeding together.
+            </h2>
+            <p>
+              Every gift from our parents, families, and friends brings our
+              reimagined playground a step closer for every child at Bowdon
+              Prep.
+            </p>
           </div>
           <div>
             <strong>{pounds(campaign.goalPence)}</strong>
@@ -61,7 +68,7 @@ export default function Home() {
               <>
                 <p className="raised-amount">
                   <strong>{pounds(figures.raisedPence)}</strong>
-                  <span> raised so far</span>
+                  <span> raised so far with your support</span>
                 </p>
                 <div
                   className="track"
@@ -81,15 +88,15 @@ export default function Home() {
                   to go
                 </small>
                 <p className="disclaimer">
-                  Last updated {formattedDate(figures.updatedOn)}. Figures
-                  reflect the Society’s latest reconciliation, not live
-                  payments.
+                  Last updated {formattedDate(figures.updatedOn)}. Figures are
+                  updated following the Society’s latest reconciliation rather
+                  than in real time.
                 </p>
               </>
             ) : (
               <p className="figures-unavailable">
-                The amount raised will be published once confirmed by the
-                Society.
+                Our fundraising total will be shared here as soon as it is
+                confirmed by the Society.
               </p>
             )}
           </div>
@@ -99,13 +106,17 @@ export default function Home() {
           <section className="story">
             <div className="eyebrow">Why we’re fundraising</div>
             <h2>
-              A little space.
+              A space to explore,
               <br />
-              <em>A lot of magic.</em>
+              <em>belong and grow.</em>
             </h2>
             <p>
-              We’re raising funds to improve the school playground, creating
-              more opportunities for movement, exploration, friendship and fun.
+              At Bowdon Preparatory School, every child is known, valued, and
+              encouraged to reach their full potential—both inside and outside
+              the classroom. Working in partnership with the school, The BPS
+              Society is raising funds to transform our playground into an
+              inspiring outdoor space that sparks curiosity, builds resilience,
+              and brings our whole school community together.
             </p>
           </section>
           <div id="donate">
