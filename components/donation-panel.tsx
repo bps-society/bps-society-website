@@ -26,10 +26,11 @@ export function DonationPanel({
 
   return (
     <section className="donation-panel" aria-labelledby="donate-title">
-      <span className="eyebrow">Make a difference</span>
-      <h2 id="donate-title">Be part of the story.</h2>
+      <span className="eyebrow">Support our pupils</span>
+      <h2 id="donate-title">Contribute to the appeal.</h2>
       <p>
-        Every contribution helps us create a better playground for Bowdon Prep.
+        Giving is at the heart of our school community. Every gift directly
+        supports our new playground for Bowdon Preparatory School.
       </p>
       {available ? (
         <>
@@ -62,14 +63,15 @@ export function DonationPanel({
             </a>
           )}
           <p className="disclaimer">
-            Payments are made securely on SumUp. Suggested amounts are fixed at
-            checkout; choose Other amount to enter your own donation on SumUp.
-            We never collect card details here.
+            Donations are processed securely via SumUp. Suggested amounts are
+            fixed at checkout; select Other amount to enter a contribution of
+            your choice on SumUp. Card details are never collected on this site.
           </p>
         </>
       ) : (
         <p className="donation-unavailable" role="status">
-          Online donations are not yet enabled. Please check back soon.
+          Online donations are not open just yet. Please check back shortly to
+          support the appeal.
         </p>
       )}
     </section>
