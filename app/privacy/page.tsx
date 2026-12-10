@@ -24,10 +24,9 @@ export default function Privacy() {
       <h2>Donating</h2>
       <p>
         If you choose to donate, you will leave this site and continue to SumUp,
-        which operates its own payment service and privacy terms. You choose
-        your donation amount on SumUp’s website. The Society reconciles its
-        payment records separately; this website does not track your individual
-        payment.
+        which operates its own payment service and privacy terms. The Society
+        reconciles its payment records separately; this website does not track
+        your individual payment.
       </p>
       <h2>Website hosting</h2>
       <p>
